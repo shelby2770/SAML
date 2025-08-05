@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SAML SP - Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .content { margin-top: 20px; }
+        .user-info { background: #e8f4f8; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .login-btn { background: #007cba; color: white; padding: 10px 20px; text-decoration: none; border-radius: 3px; }
+        .logout-btn { background: #dc3545; color: white; padding: 10px 20px; text-decoration: none; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SAML Service Provider</h1>
+            <p>Welcome to the SAML Service Provider application</p>
+        </div>
+        
+        <div class="content">
+            {% if user.is_authenticated %}
+                <div class="user-info">
+                    <h2>Welcome, {{ user.username }}!</h2>
+                    <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+                    <p><strong>First Name:</strong> {{ user.first_name|default:"Not provided" }}</p>
+                    <p><strong>Last Name:</strong> {{ user.last_name|default:"Not provided" }}</p>
+                    <p><strong>User ID:</strong> {{ user.id }}</p>
+                </div>
+                <a href="{% url 'saml2_logout' %}" class="logout-btn">Logout</a>
+            {% else %}
+                <p>You are not authenticated. Please log in to continue.</p>
+                <a href="{% url 'saml2_login' %}" class="login-btn">Login with SAML</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html> 

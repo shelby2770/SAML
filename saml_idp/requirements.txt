@@ -1,0 +1,6 @@
+Django>=5.0,<5.3
+djangosaml2idp>=0.7.0
+pysaml2>=7.0.0
+cryptography>=41.0.0
+lxml>=4.9.0
+defusedxml>=0.7.0 

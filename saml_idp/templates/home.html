@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SAML IdP - Home</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .header {
+        background: #f0f0f0;
+        padding: 20px;
+        border-radius: 5px;
+      }
+      .content {
+        margin-top: 20px;
+      }
+      .section {
+        background: #e8f4f8;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      .link-btn {
+        background: #007cba;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 3px;
+        margin: 5px;
+        display: inline-block;
+      }
+      .metadata {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 3px;
+        font-family: monospace;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>SAML Identity Provider</h1>
+        <p>Welcome to the SAML Identity Provider (IdP) application</p>
+      </div>
+
+      <div class="content">
+        <div class="section">
+          <h2>Administration</h2>
+          <p>Manage users, service providers, and SAML configuration:</p>
+          <a href="{% url 'admin:index' %}" class="link-btn">Admin Interface</a>
+        </div>
+
+        <div class="section">
+          <h2>SAML Endpoints</h2>
+          <p>Access SAML metadata and service endpoints:</p>
+          <a href="/idp/metadata/" class="link-btn">IdP Metadata</a>
+          <a href="/idp/sso/redirect/" class="link-btn">SSO Redirect</a>
+          <a href="/idp/sso/post/" class="link-btn">SSO POST</a>
+          <a href="/idp/slo/post/" class="link-btn">SLO POST</a>
+        </div>
+
+        <div class="section">
+          <h2>Service Provider</h2>
+          <p>Test SAML authentication with the Service Provider:</p>
+          <a href="http://localhost:8001/" class="link-btn">Go to SP</a>
+        </div>
+
+        <div class="section">
+          <h2>Entity Information</h2>
+          <div class="metadata">
+            <strong>Entity ID:</strong>
+            http://localhost:8000/idp/metadata/<br />
+            <strong>SSO Redirect:</strong>
+            http://localhost:8000/idp/sso/redirect/<br />
+            <strong>SSO POST:</strong> http://localhost:8000/idp/sso/post/<br />
+            <strong>SLO POST:</strong> http://localhost:8000/idp/slo/post/
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
